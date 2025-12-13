@@ -15,9 +15,6 @@ export default function Jumbotron() {
   // Register GSAP plugin
   gsap.registerPlugin(useGSAP);
 
-  // State for mobile menu
-	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
 	// Refs for animation targets
 	const containerRef = useRef<HTMLDivElement>(null);
 	const bgImageRef = useRef(null);
@@ -122,7 +119,7 @@ export default function Jumbotron() {
 			ref={containerRef}
 			className="bg-gray-900 min-h-screen relative overflow-hidden">
 			{/* --- main_navigation Header --- */}
-      <MainHeader/>
+			<MainHeader />
 
 			{/* --- Main Hero Section --- */}
 			<div className="relative isolate overflow-hidden pt-14 h-screen flex flex-col justify-center">
@@ -164,7 +161,7 @@ export default function Jumbotron() {
 								Únete a la visión en Maryland.{" "}
 								<Link
 									href="/vision-mision"
-									className="font-semibold text-yellow-400">
+									className="font-semibold text-emerald-400">
 									<span aria-hidden="true" className="absolute inset-0" />
 									Leer más <span aria-hidden="true">&rarr;</span>
 								</Link>
@@ -172,7 +169,7 @@ export default function Jumbotron() {
 						</div>
 
 						{/* Main Heading */}
-						<h1 className="text-balance text-5xl font-extrabold tracking-tight text-white sm:text-7xl drop-shadow-2xl w-full">
+						<h1 className="text-balance text-4xl md:text-7xl font-extrabold tracking-tight text-white drop-shadow-2xl w-full">
 							Iglesia Nación de Fé
 						</h1>
 
@@ -185,10 +182,10 @@ export default function Jumbotron() {
 						</ContainerParagraph>
 
 						{/* Buttons */}
-						<div className="mt-10 flex flex-col items-center justify-center gap-y-6">
+						<div className="mt-8 flex flex-col items-center justify-center gap-y-6">
 							<Link
 								href="/tienda"
-								className="rounded-md bg-yellow-600 px-5 py-4 text-base font-semibold text-yellow-50 shadow-sm hover:bg-yellow-700 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-white flex items-center transition-colors gap-1.5">
+								className="rounded-md bg-yellow-600 px-3 py-1.5 md:px-4 md:py-2.5 text-base font-semibold text-yellow-50 shadow-sm hover:bg-yellow-700 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-white flex items-center transition-colors gap-1.5">
 								<span>Apoya Nuestro Ministerio</span> <StoreIcon size={22} />
 							</Link>
 							<Link
@@ -200,15 +197,15 @@ export default function Jumbotron() {
 					</div>
 
 					{/* Persons Section (Added to Template) */}
-					<div className="mt-16 flex flex-wrap justify-center gap-12 sm:gap-20">
+					<div className="mt-8 flex flex-wrap justify-center gap-12 sm:gap-20">
 						{/* Person 1 */}
 						<div
 							ref={person1Ref}
 							className="group flex flex-col items-center opacity-0 cursor-pointer">
-							<div className="relative w-32 h-32 md:w-48 md:h-48 rounded-full border-2 border-white/20 shadow-2xl overflow-hidden transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-500">
+							<div className="relative w-18 h-18 md:w-24 md:h-24 rounded-full border-2 border-white/20 shadow-2xl overflow-hidden transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-500">
 								<Image
-                  width={400}
-                  height={400}
+									width={400}
+									height={400}
 									src="/images/inglesia-nacion-de-fe-pastor-general-gray-mack.jpeg"
 									alt="Gary Mack"
 									className="w-full h-full object-cover"
@@ -226,10 +223,10 @@ export default function Jumbotron() {
 						<div
 							ref={person2Ref}
 							className="group flex flex-col items-center opacity-0 cursor-pointer">
-							<div className="relative w-32 h-32 md:w-48 md:h-48 rounded-full border-2 border-white/20 shadow-2xl overflow-hidden transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-500">
+							<div className="relative w-18 h-18 md:w-24 md:h-24 rounded-full border-2 border-white/20 shadow-2xl overflow-hidden transition-transform duration-300 group-hover:scale-105 group-hover:border-emerald-500">
 								<Image
-                  width={150}
-                  height={150}
+									width={150}
+									height={150}
 									src="/images/inglesia-nacion-de-fe-pastor-general-denisse-mack.jpeg"
 									alt="Denisse Mack"
 									className="w-full h-full object-cover"

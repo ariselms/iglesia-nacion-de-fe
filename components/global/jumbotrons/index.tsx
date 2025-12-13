@@ -1,3 +1,4 @@
+"use client";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,11 +9,11 @@ import Image from "next/image";
 export function ChurchSupportSection({
 	main_title,
 	sub_title,
-  bg_image
+	bg_image
 }: {
 	main_title: string;
 	sub_title: string;
-  bg_image: string;
+	bg_image: string;
 }) {
 	// Register GSAP plugin
 	gsap.registerPlugin(useGSAP);
@@ -89,7 +90,7 @@ export function ChurchSupportSection({
 			}
 		};
 
-    initAnimations();
+		initAnimations();
 
 		// Cleanup
 		return () => {
@@ -168,6 +169,99 @@ export function ChurchSupportSection({
 							</div>
 						</div>
 					))}
+				</div>
+			</div>
+		</div>
+	);
+}
+
+export function JumbotronTopPage({
+	section,
+	section_description
+}: {
+	section: string;
+	section_description: string;
+}) {
+	gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+	const containerRef = useRef(null);
+	const titleRef = useRef(null);
+	const descRef = useRef(null);
+	const radialRef = useRef(null);
+
+	useGSAP(
+		() => {
+			// 1. Text Entrance Animation (Fade In & Up)
+			const tl = gsap.timeline();
+
+			tl.from([titleRef.current, descRef.current], {
+				y: 50,
+				opacity: 0,
+				duration: 1.2,
+				stagger: 0.2,
+				ease: "power3.out"
+			});
+
+			// 2. Radial Gradient Entrance (Scale & Fade In)
+			gsap.from(radialRef.current, {
+				scale: 0.5,
+				opacity: 0,
+				duration: 1.5,
+				ease: "power2.out",
+				delay: 0.2
+			});
+
+			// 3. Radial Gradient Scroll Motion (Parallax & Rotation)
+			gsap.to(radialRef.current, {
+				y: 100, // Move down slightly
+				rotation: 45, // Rotate slightly
+				scrollTrigger: {
+					trigger: containerRef.current,
+					start: "top bottom", // Start when top of component hits bottom of viewport
+					end: "bottom top", // End when bottom of component hits top of viewport
+					scrub: 1.5 // Smooth scrubbing effect
+				}
+			});
+		},
+		{ scope: containerRef }
+	);
+
+	return (
+		<div ref={containerRef} className="bg-white dark:bg-gray-900">
+			<div className="mx-auto max-w-7xl pt-28 pb-0 px-0">
+				<div className="relative isolate overflow-hidden bg-gray-900 px-6 py-24 text-center sm:px-16 dark:bg-gray-800 dark:after:pointer-events-none dark:after:absolute dark:after:inset-0 dark:after:ring-1 dark:after:ring-inset dark:after:ring-white/10">
+					<h2
+						ref={titleRef}
+						className="text-balance text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+						{section}
+					</h2>
+
+					<p
+						ref={descRef}
+						className="mx-auto mt-6 max-w-xl text-pretty text-lg/8 text-gray-300">
+						{section_description}
+					</p>
+
+					{/* Animated Radial SVG */}
+					<svg
+						ref={radialRef}
+						viewBox="0 0 1024 1024"
+						aria-hidden="true"
+						className="absolute left-1/2 top-1/2 -z-10 size-256 -translate-x-1/2 mask-[radial-gradient(closest-side,white,transparent)] origin-center">
+						<circle
+							r={512}
+							cx={512}
+							cy={512}
+							fill="url(#827591b1-ce8c-4110-b064-7cb85a0b1217)"
+							fillOpacity="0.7"
+						/>
+						<defs>
+							<radialGradient id="827591b1-ce8c-4110-b064-7cb85a0b1217">
+								<stop stopColor="#fde047" />
+								<stop offset={1} stopColor="#ca8a04" />
+							</radialGradient>
+						</defs>
+					</svg>
 				</div>
 			</div>
 		</div>
