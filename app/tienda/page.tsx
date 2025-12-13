@@ -10,7 +10,7 @@ export default function StorePage() {
 			/>
 			<div className="py-20 bg-gray-900 text-white">
 				<ContainerParagraph>
-					<p>Esta funcionalidad estará disponible pronto.</p>
+					<p className="px-4">Esta funcionalidad estará disponible pronto.</p>
 				</ContainerParagraph>
 			</div>
 		</main>
