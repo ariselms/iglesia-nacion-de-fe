@@ -20,20 +20,30 @@ export const useNavigationData = () => {
 				href: "/mision-vision"
 			}
 		],
-		legal: [
-			{
-				name: "Términos de servicio",
-				href: "/terminos"
-			},
-			{
-				name: "Política de privacidad",
-				href: "/privacidad"
-			},
-			{
-				name: "Cookies",
-				href: "/cookies"
-			}
-		],
+    contribute: [
+      {
+        name: "Tienda",
+        href: "/tienda"
+      },
+      {
+        name: "Donar",
+        href: "/donar"
+      }
+    ],
+		// legal: [
+		// 	{
+		// 		name: "Términos de servicio",
+		// 		href: "/terminos"
+		// 	},
+		// 	{
+		// 		name: "Política de privacidad",
+		// 		href: "/privacidad"
+		// 	},
+		// 	{
+		// 		name: "Cookies",
+		// 		href: "/cookies"
+		// 	}
+		// ],
 		social: [
 			{
 				name: "Facebook",

@@ -46,10 +46,10 @@ export default function MainFooter() {
 							<h3
 								className="text-blue-50 dark:text-gray-50 text-lg mb-2 underline underline-offset-4"
 								title="Sobre Nosotros">
-								Legal
+								Apóyanos
 							</h3>
 							<div>
-								{navigation.legal.map((nav) => (
+								{navigation.contribute.map((nav) => (
 									<div key={nav.href}>
 										<Link
 											className="text-blue-50 dark:text-gray-50 inline-block mb-2 hover:underline"
